@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MediSign AI</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#e8f4ff;
+    margin:0;
+}
+
+header{
+    background:#0066cc;
+    color:white;
+    padding:20px;
+    text-align:center;
+}
+
+.container{
+    max-width:900px;
+    margin:auto;
+    padding:20px;
+}
+
+.chatbox{
+    background:white;
+    height:400px;
+    overflow-y:auto;
+    border-radius:10px;
+    padding:15px;
+    box-shadow:0 0 10px rgba(0,0,0,.2);
+}
+
+.message{
+    margin:10px 0;
+    padding:12px;
+    border-radius:10px;
+}
+
+.doctor{
+    background:#d9f2d9;
+}
+
+.patient{
+    background:#ffe5b4;
+}
+
+.controls{
+    margin-top:20px;
+    display:flex;
+    gap:10px;
+}
+
+input{
+    flex:1;
+    padding:12px;
+}
+
+button{
+    padding:12px 20px;
+    background:#0066cc;
+    color:white;
+    border:none;
+    cursor:pointer;
+    border-radius:5px;
+}
+
+.avatar{
+    margin-top:25px;
+    background:white;
+    padding:20px;
+    text-align:center;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,.2);
+}
+
+.avatar img{
+    width:200px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>MediSign AI</h1>
+    <p>Bridging Communication Between Deaf and Hearing Patients</p>
+</header>
+
+<div class="container">
+
+    <div class="chatbox" id="chatbox">
+        <div class="message doctor">
+            Doctor: Hello, how are you feeling today?
+        </div>
+
+        <div class="message patient">
+            Patient: I have been experiencing headaches.
+        </div>
+    </div>
+
+    <div class="controls">
+        <input type="text" id="messageInput"
+               placeholder="Type a message...">
+    </div>
+
+    <div class="controls">
+        <button onclick="sendDoctor()">
+            Send as Doctor
+        </button>
+
+        <button onclick="sendPatient()">
+            Send as Patient
+        </button>
+    </div>
+
+    <div class="controls">
+        <button onclick="startVoice()">
+            🎤 Speech to Text
+        </button>
+    </div>
+
+    <div class="avatar">
+        <h2>AI Sign Language Assistant</h2>
+        <p>
+            This area would display an animated
+            AI sign language interpreter.
+        </p>
+
+        <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png">
+    </div>
+
+</div>
+
+<script>
+function sendDoctor(){
+    let input = document.getElementById('messageInput');
+    let chat = document.getElementById('chatbox');
+
+    chat.innerHTML +=
+    `<div class="message doctor">
+        Doctor: ${input.value}
+    </div>`;
+
+    input.value="";
+    chat.scrollTop = chat.scrollHeight;
+}
+
+function sendPatient(){
+    let input = document.getElementById('messageInput');
+    let chat = document.getElementById('chatbox');
+
+    chat.innerHTML +=
+    `<div class="message patient">
+        Patient: ${input.value}
+    </div>`;
+
+    input.value="";
+    chat.scrollTop = chat.scrollHeight;
+}
+
+function startVoice(){
+
+if(!('webkitSpeechRecognition' in window)){
+    alert("Speech recognition not supported.");
+    return;
+}
+
+const recognition =
+new webkitSpeechRecognition();
+
+recognition.start();
+
+recognition.onresult = function(event){
+document.getElementById('messageInput').value =
+event.results[0][0].transcript;
+};
+}
+</script>
+
+</body>
+</html>
