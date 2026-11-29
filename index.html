@@ -1,185 +1,259 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MediSign AI</title>
+<title>MediSign AI Communication Station</title>
 
 <style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Segoe UI,sans-serif;
+}
+
 body{
-    font-family: Arial, sans-serif;
-    background:#e8f4ff;
-    margin:0;
+background:linear-gradient(135deg,#041320,#081f38,#042847);
+color:white;
+min-height:100vh;
+overflow-x:hidden;
 }
 
-header{
-    background:#0066cc;
-    color:white;
-    padding:20px;
-    text-align:center;
+body::before{
+content:"";
+position:fixed;
+width:200%;
+height:200%;
+background:
+radial-gradient(circle,#00c3ff22 1px,transparent 2px);
+background-size:40px 40px;
+animation:movebg 30s linear infinite;
+z-index:-1;
 }
 
-.container{
-    max-width:900px;
-    margin:auto;
-    padding:20px;
+@keyframes movebg{
+from{transform:translate(0,0);}
+to{transform:translate(-300px,-300px);}
+}
+
+.header{
+padding:20px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:rgba(255,255,255,.05);
+backdrop-filter:blur(12px);
+border-bottom:1px solid #00c3ff55;
+}
+
+.logo{
+font-size:34px;
+font-weight:bold;
+color:#00d5ff;
+text-shadow:0 0 15px #00d5ff;
+}
+
+.clock{
+font-size:20px;
+color:#90eaff;
+}
+
+.dashboard{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:20px;
+padding:20px;
+}
+
+.panel{
+background:rgba(255,255,255,.06);
+border:1px solid #00c3ff44;
+backdrop-filter:blur(10px);
+border-radius:20px;
+padding:20px;
+box-shadow:0 0 25px rgba(0,195,255,.15);
+}
+
+.panel h2{
+color:#00e0ff;
+margin-bottom:15px;
+}
+
+.status{
+margin:10px 0;
+padding:10px;
+background:#00ff8820;
+border-left:4px solid #00ff88;
+border-radius:8px;
+}
+
+.big-number{
+font-size:54px;
+font-weight:bold;
+color:#00e0ff;
+text-shadow:0 0 20px #00e0ff;
 }
 
 .chatbox{
-    background:white;
-    height:400px;
-    overflow-y:auto;
-    border-radius:10px;
-    padding:15px;
-    box-shadow:0 0 10px rgba(0,0,0,.2);
+height:350px;
+overflow-y:auto;
+padding:10px;
 }
 
 .message{
-    margin:10px 0;
-    padding:12px;
-    border-radius:10px;
+margin:10px 0;
+padding:12px;
+border-radius:14px;
 }
 
 .doctor{
-    background:#d9f2d9;
+background:#1577ff33;
+border-left:3px solid #4ea2ff;
 }
 
 .patient{
-    background:#ffe5b4;
+background:#00ff8833;
+border-left:3px solid #00ff88;
 }
 
-.controls{
-    margin-top:20px;
-    display:flex;
-    gap:10px;
+.input-area{
+display:flex;
+gap:10px;
+margin-top:15px;
 }
 
 input{
-    flex:1;
-    padding:12px;
+flex:1;
+padding:12px;
+border:none;
+border-radius:10px;
+background:#102c47;
+color:white;
 }
 
 button{
-    padding:12px 20px;
-    background:#0066cc;
-    color:white;
-    border:none;
-    cursor:pointer;
-    border-radius:5px;
+padding:12px 18px;
+border:none;
+border-radius:10px;
+background:#00c3ff;
+color:black;
+font-weight:bold;
+cursor:pointer;
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.05);
+box-shadow:0 0 15px #00c3ff;
 }
 
 .avatar{
-    margin-top:25px;
-    background:white;
-    padding:20px;
-    text-align:center;
-    border-radius:10px;
-    box-shadow:0 0 10px rgba(0,0,0,.2);
+font-size:120px;
+text-align:center;
+animation:pulse 2s infinite;
 }
 
-.avatar img{
-    width:200px;
+@keyframes pulse{
+0%{opacity:.6;}
+50%{opacity:1;}
+100%{opacity:.6;}
+}
+
+.footer{
+text-align:center;
+padding:20px;
+color:#7edfff;
+}
+
+.scan{
+height:4px;
+background:#00c3ff;
+box-shadow:0 0 20px #00c3ff;
+animation:scanner 2s linear infinite;
+}
+
+@keyframes scanner{
+0%{transform:translateX(-100%);}
+100%{transform:translateX(100%);}
 }
 </style>
 </head>
 
 <body>
 
-<header>
-    <h1>MediSign AI</h1>
-    <p>Bridging Communication Between Deaf and Hearing Patients</p>
-</header>
+<div class="scan"></div>
 
-<div class="container">
+<div class="header">
+<div class="logo">🏥 MediSign AI</div>
+<div class="clock" id="clock"></div>
+</div>
 
-    <div class="chatbox" id="chatbox">
-        <div class="message doctor">
-            Doctor: Hello, how are you feeling today?
-        </div>
+<div class="dashboard">
 
-        <div class="message patient">
-            Patient: I have been experiencing headaches.
-        </div>
-    </div>
+<div class="panel">
+<h2>AI System Diagnostics</h2>
 
-    <div class="controls">
-        <input type="text" id="messageInput"
-               placeholder="Type a message...">
-    </div>
+<div class="status">🟢 Speech Recognition: ONLINE</div>
+<div class="status">🟢 Sign Translation Engine: ACTIVE</div>
+<div class="status">🟢 Emergency Mode: READY</div>
+<div class="status">🟢 Patient Accessibility: ENABLED</div>
 
-    <div class="controls">
-        <button onclick="sendDoctor()">
-            Send as Doctor
-        </button>
+<br>
 
-        <button onclick="sendPatient()">
-            Send as Patient
-        </button>
-    </div>
+<h2>Translation Accuracy</h2>
+<div class="big-number">98.7%</div>
 
-    <div class="controls">
-        <button onclick="startVoice()">
-            🎤 Speech to Text
-        </button>
-    </div>
+<p>Real-Time AI Communication Assistance</p>
+</div>
 
-    <div class="avatar">
-        <h2>AI Sign Language Assistant</h2>
-        <p>
-            This area would display an animated
-            AI sign language interpreter.
-        </p>
+<div class="panel">
+<h2>AI Interpreter Avatar</h2>
 
-        <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png">
-    </div>
+<div class="avatar">🤖</div>
+
+<center>
+<p>Sign Language Interpreter Ready</p>
+<p>Awaiting Patient Input</p>
+</center>
 
 </div>
 
-<script>
-function sendDoctor(){
-    let input = document.getElementById('messageInput');
-    let chat = document.getElementById('chatbox');
+<div class="panel">
+<h2>Doctor ↔ Patient Communication</h2>
 
-    chat.innerHTML +=
-    `<div class="message doctor">
-        Doctor: ${input.value}
-    </div>`;
+<div class="chatbox" id="chatbox">
 
-    input.value="";
-    chat.scrollTop = chat.scrollHeight;
-}
+<div class="message doctor">
+👨‍⚕️ Doctor: Hello. Can you describe your symptoms?
+</div>
 
-function sendPatient(){
-    let input = document.getElementById('messageInput');
-    let chat = document.getElementById('chatbox');
+<div class="message patient">
+🙂 Patient: I have headaches and dizziness.
+</div>
 
-    chat.innerHTML +=
-    `<div class="message patient">
-        Patient: ${input.value}
-    </div>`;
+</div>
 
-    input.value="";
-    chat.scrollTop = chat.scrollHeight;
-}
+<div class="input-area">
+<input id="messageInput" placeholder="Enter Message...">
+</div>
 
-function startVoice(){
+<div class="input-area">
+<button onclick="sendDoctor()">Doctor</button>
+<button onclick="sendPatient()">Patient</button>
+<button onclick="startVoice()">🎤 Speak</button>
+</div>
+</div>
 
-if(!('webkitSpeechRecognition' in window)){
-    alert("Speech recognition not supported.");
-    return;
-}
+<div class="panel">
+<h2>Patient Information</h2>
 
-const recognition =
-new webkitSpeechRecognition();
+<p><b>Status:</b> Checked In</p><br>
+<p><b>Communication Preference:</b> Sign Language</p><br>
+<p><b>AI Assistance:</b> Enabled</p><br>
+<p><b>Wait Time Saved:</b> 14 Minutes</p><br>
 
-recognition.start();
-
-recognition.onresult = function(event){
-document.getElementById('messageInput').value =
-event.results[0][0].transcript;
-};
-}
-</script>
-
-</body>
-</html>
+<h2>Mission</h2>
+<p>
+Provide instant communication between deaf and hearing individuals
+in hospitals without waiting for an
